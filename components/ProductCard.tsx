@@ -9,6 +9,12 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, isSelected }) => {
+  const formatPrice = (price: string) => {
+    // Remove any non-numeric chars except dot (in case CSV already has formatting)
+    const num = parseFloat(price.toString().replace(/[^0-9.]/g, ''));
+    return isNaN(num) ? price : num.toLocaleString('en-NG');
+  };
+
   return (
     <div 
       onClick={() => onSelect(product)}
@@ -36,8 +42,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, isS
         <h3 className="text-sm font-medium text-slate-900 line-clamp-2 mb-2">{product.name}</h3>
         <div className="mt-auto flex items-center justify-between">
           <div className="flex flex-col">
-            <span className="text-xs text-slate-500 line-through">₦{parseInt(product.regularPrice).toLocaleString()}</span>
-            <span className="text-sm font-bold text-slate-900">₦{parseInt(product.salePrice).toLocaleString()}</span>
+            <span className="text-xs text-slate-500 line-through">₦{formatPrice(product.regularPrice)}</span>
+            <span className="text-sm font-bold text-slate-900">₦{formatPrice(product.salePrice)}</span>
           </div>
           <div className="text-xs text-slate-400 font-mono">{product.sku}</div>
         </div>

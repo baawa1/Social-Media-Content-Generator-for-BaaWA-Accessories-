@@ -47,13 +47,21 @@ const socialContentSchema = {
 
 export const generateContent = async (product: Product): Promise<SocialContent | null> => {
   try {
+    const formatPrice = (price: string) => {
+      const num = parseFloat(price.toString().replace(/[^0-9.]/g, ''));
+      return isNaN(num) ? price : num.toLocaleString('en-NG');
+    };
+
+    const formattedSalePrice = formatPrice(product.salePrice);
+    const formattedRegPrice = formatPrice(product.regularPrice);
+
     const prompt = `
       You are an expert Social Media Content Manager and SEO Specialist for a Nigerian luxury e-commerce brand called 'Baawa'.
       
       Product Details:
       Name: ${product.name}
       Brand: ${product.brand}
-      Price: ₦${product.salePrice} (Regular: ₦${product.regularPrice})
+      Price: ₦${formattedSalePrice} (Regular: ₦${formattedRegPrice})
       Link: ${product.link}
       Description: ${product.shortDescription}
       
@@ -69,7 +77,7 @@ export const generateContent = async (product: Product): Promise<SocialContent |
       CRITICAL GUIDELINES FOR YOUTUBE:
       - Title: Catchy, SEO-friendly, includes brand name.
       - Description: MUST be intuitive and organized. 
-        - **MANDATORY**: Include the specific PRICE (₦${product.salePrice}) and the PRODUCT LINK (${product.link}) clearly in the text.
+        - **MANDATORY**: Include the specific PRICE (₦${formattedSalePrice}) and the PRODUCT LINK (${product.link}) clearly in the text.
         - Structure: Hook -> Features -> Price/Link -> Call to Action.
       
       CRITICAL GUIDELINES FOR VIDEO OVERLAYS (TEXT STICKERS):
