@@ -1,0 +1,5 @@
+{
+  "name": "Baawa Social Gen",
+  "description": "A specialized tool for e-commerce managers to search products by SKU and generate AI-powered social media captions, hashtags, and SEO content for Instagram, Facebook, and TikTok using the Gemini API.",
+  "requestFramePermissions": []
+}
